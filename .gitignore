@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+server/.env
+client/.env
+server/uploads/banners/*
+server/uploads/certificates/*
+!server/uploads/banners/.gitkeep
+!server/uploads/certificates/.gitkeep
+*.log
