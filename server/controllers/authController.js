@@ -53,7 +53,7 @@ const register = asyncHandler(async (req, res) => {
   return sendSuccess(res, {
     statusCode: 201,
     message: 'Student account registered successfully',
-    data: { user: user.toSafeJSON() },
+    data: { user: user.toSafeJSON(), token },
   });
 });
 
@@ -75,7 +75,7 @@ const login = asyncHandler(async (req, res) => {
 
   return sendSuccess(res, {
     message: 'Logged in successfully',
-    data: { user: user.toSafeJSON() },
+    data: { user: user.toSafeJSON(), token },
   });
 });
 

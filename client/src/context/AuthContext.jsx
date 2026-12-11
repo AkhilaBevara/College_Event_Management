@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { authApi } from '../api/services';
+import { clearAuthToken, setAuthToken } from '../api/client';
 
 const AuthContext = createContext(null);
 
@@ -25,6 +26,9 @@ export function AuthProvider({ children }) {
   const login = async (credentials) => {
     const res = await authApi.login(credentials);
     const loggedUser = res.data?.data?.user;
+    if (res.data?.data?.token) {
+      setAuthToken(res.data.data.token);
+    }
     setUser(loggedUser);
     return loggedUser;
   };
@@ -32,6 +36,9 @@ export function AuthProvider({ children }) {
   const register = async (payload) => {
     const res = await authApi.register(payload);
     const createdUser = res.data?.data?.user;
+    if (res.data?.data?.token) {
+      setAuthToken(res.data.data.token);
+    }
     setUser(createdUser);
     return createdUser;
   };
@@ -40,6 +47,7 @@ export function AuthProvider({ children }) {
     try {
       await authApi.logout();
     } finally {
+      clearAuthToken();
       setUser(null);
     }
   };
